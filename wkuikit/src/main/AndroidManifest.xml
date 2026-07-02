@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.READ_DEVICE_CONFIG" />
+    <uses-permission android:name="android.permission.READ_SETTINGS" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+
+    <application android:requestLegacyExternalStorage="true">
+        <activity
+            android:name=".dh.AddressBookActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".user.dh.UserDetailNewActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".contacts.dh.activity.DhMainActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".contacts.dh.activity.SingleFragmentActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".contacts.dh.activity.MainActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".group.DeleteGroupMemberActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".group.GroupNoticeActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".group.GroupDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".group.SavedGroupsActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".group.UpdateGroupNameActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".chat.ChooseChatActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan|stateHidden" />
+        <activity android:name=".search.SearchUserActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".chat.ChatPersonalActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".contacts.ChooseContactsActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan|stateHidden" />
+        <activity android:name=".contacts.NewFriendsActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".setting.SettingActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".group.GroupQrActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".search.SearchAllActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".user.MyInfoActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".user.UserQrActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".user.MyHeadPortraitActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".setting.MsgNoticesSettingActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".user.UserDetailActivity"
+            android:screenOrientation="portrait"
+            android:launchMode="singleTask" />
+        <activity android:name=".user.UpdateUserInfoActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".user.SetUserRemarkActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".search.AddFriendsActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".chat.PreviewNewImgActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".search.SearchMsgResultActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".chat.ChatMultiForwardDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".setting.WKThemeSettingActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".setting.WKLanguageActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".group.WKAllMembersActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".user.WKFileHelperActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".user.WKSystemTeamActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".group.WKSetGroupRemarkActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".setting.WKSetFontSizeActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".group.ChooseVideoCallMembersActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan|stateHidden" />
+        <activity android:name=".setting.WKAboutActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".search.MailListActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".message.BackupRestoreMessageActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".setting.AppModulesActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".setting.ErrorLogsActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".setting.ChangePasswordActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
+        <activity
+            android:name=".TabActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".chat.ChatActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
+        <activity android:name=".search.remote.GlobalActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".chat.search.MessageRecordActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".chat.search.member.SearchWithMemberActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".chat.search.date.SearchWithDateActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".chat.search.image.SearchWithImgActivity"
+            android:screenOrientation="portrait" />
+
+        <activity android:name=".filepicker.WKUniversalPickerActivity"
+            android:screenOrientation="portrait" />
+        <service
+            android:name=".AliveJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+    </application>
+
+</manifest>
