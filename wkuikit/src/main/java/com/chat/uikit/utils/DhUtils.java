@@ -138,16 +138,22 @@ public class DhUtils {
         return sb.toString();
     }
 
-    //判断13位的时间戳距离现在是否超过24小时*30
+    //判断时间戳距离现在是否超过24小时*30（兼容10位秒级和13位毫秒级时间戳）
     public static boolean isMoreThan24HoursAgo(long timestamp) {
-        // 获取当前时间的时间戳
+        // 获取当前时间的时间戳（毫秒）
         long currentTimeMillis = System.currentTimeMillis();
 
+        // 兼容：如果传入的是秒级时间戳（10位），先转毫秒
+        long timestampMs = timestamp;
+        if (timestampMs < 10000000000L) { // 小于 10^10 视为秒级
+            timestampMs = timestampMs * 1000L;
+        }
+
         // 计算时间差
-        long timeDifference = currentTimeMillis - timestamp;
+        long timeDifference = currentTimeMillis - timestampMs;
 
         // 判断是否超过或等于24小时*30
-        return timeDifference >= 86400000*30; // 24小时*30转换为毫秒
+        return timeDifference >= 86400000L * 30; // 24小时*30转换为毫秒
     }
 
     //时间戳转时间

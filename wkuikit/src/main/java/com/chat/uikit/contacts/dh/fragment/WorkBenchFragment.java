@@ -96,9 +96,9 @@ public class WorkBenchFragment extends WKBaseFragment<FragmentWorkBenchBinding> 
         System.out.println("=======================cookie_time==0=="+cookie_time);
         if (!TextUtils.isEmpty(cookie) && !TextUtils.isEmpty(cookie_time)){
             if (DhUtils.isMoreThan24HoursAgo(Long.valueOf(cookie_time))){
-                //cookie超过24*30小时了，超时了需要重新登录OA
-                UserModel.getInstance().quit(null);
-                WKUIKitApplication.getInstance().exitLogin(0);
+                // cookie 超过 30 天：仅提示用户 OA 已过期（不再退出 IM，避免点工作台/通讯录/我的导致闪退到登录页）
+                System.out.println("====================quit===== cookie expired, skip exit-login");
+                WKToastUtils.getInstance().showToast(getString(R.string.workbench_oa_unavailable));
             }else{
                 // 启用跨域资源共享（CORS）的withCredentials标志需要在服务器端配置，并从客户端通过XMLHttpRequest或Fetch API发起请求时设置。
 // 例如，在JavaScript中：
@@ -116,8 +116,9 @@ public class WorkBenchFragment extends WKBaseFragment<FragmentWorkBenchBinding> 
                 wkVBinding.webView.loadUrl(url);
             }
         }else{
-            UserModel.getInstance().quit(null);
-            WKUIKitApplication.getInstance().exitLogin(0);
+            // cookie 缺失：仅提示用户并跳过 OA 加载，避免影响 IM 等其他业务（点击工作台不应强制退出登录）
+            System.out.println("====================quit===== cookie missing, skip exit-login");
+            WKToastUtils.getInstance().showToast(getString(R.string.workbench_oa_unavailable));
         }
     }
     @SuppressLint("SetJavaScriptEnabled")

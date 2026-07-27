@@ -472,6 +472,28 @@ open class WKTextProvider : WKChatBaseProvider() {
             list.add(TextProviderRecycleItemBean("转正员工：",name))
             var department_name = json.optString("department_name")
             list.add(TextProviderRecycleItemBean("所属部门：",department_name))
+        }else if ("act_fee".equals(check_name)){
+            // 活动经费申请
+            var title = json.optString("title")
+            list.add(TextProviderRecycleItemBean("活动名称：", title))
+            var cost = json.optString("cost")
+            list.add(TextProviderRecycleItemBean("活动预算：", cost))
+        }else if ("simple_contract".equals(check_name)){
+            // 简易合同申请
+            var title = json.optString("title")
+            list.add(TextProviderRecycleItemBean("合同名称：", title))
+            var sign_time = json.optString("sign_time")
+            list.add(TextProviderRecycleItemBean("签约日期：", sign_time))
+            var cost = json.optString("cost")
+            list.add(TextProviderRecycleItemBean("金额：", cost))
+        }else if ("tuanjian".equals(check_name)){
+            // 团建申请
+            var person_num = json.optString("person_num")
+            list.add(TextProviderRecycleItemBean("人数：", person_num))
+            var happen_time = json.optString("happen_time")
+            list.add(TextProviderRecycleItemBean("发生时间：", happen_time))
+            var cost = json.optString("cost")
+            list.add(TextProviderRecycleItemBean("费用金额：", cost))
         }
         return list;
     }

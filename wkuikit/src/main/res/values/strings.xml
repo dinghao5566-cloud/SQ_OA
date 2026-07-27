@@ -282,6 +282,7 @@
     <string name="tab_text_contacts">通讯录</string>
     <string name="tab_text_me">我的</string>
     <string name="tab_text_work">工作台</string>
+    <string name="workbench_oa_unavailable">OA 暂未登录，无法加载工作台</string>
     <string name="invitation_sent">邀请已发送</string>
     <string name="find_chat_content">查找聊天记录</string>
     <string name="uikit_search_specified_content">搜索指定内容</string>
